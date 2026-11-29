@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 1st Anniversary Abet 💛</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-baby-yellow: #FFFDF0;
+            --bg-soft-yellow: #FEF6C7;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --accent-gold: #E5A93B;
+            --accent-dark: #B57B18;
+            --text-main: #4A3E28;
+            --text-muted: #7D6E52;
+            --border-soft: #F3E29B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(180deg, var(--bg-baby-yellow) 0%, var(--bg-soft-yellow) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Floating Petals */
+        .petal {
+            position: fixed;
+            top: -10%;
+            font-size: 18px;
+            pointer-events: none;
+            z-index: 999;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Screen Containers */
+        .screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            transition: opacity 0.6s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* 1. Loading Screen */
+        .loader-flower {
+            font-size: 48px;
+            animation: spinPulse 2s infinite ease-in-out;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spinPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+        }
+
+        /* 2. Passcode Screen */
+        .passcode-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 28px;
+            padding: 32px 24px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 12px 32px rgba(229, 169, 59, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0 28px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-gold);
+            transition: all 0.2s ease;
+        }
+
+        .dot.filled {
+            background: var(--accent-gold);
+            transform: scale(1.15);
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            max-width: 260px;
+            margin: 0 auto;
+        }
+
+        .key {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-soft);
+            background: #FFFDF7;
+            color: var(--text-main);
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .key:active {
+            background: var(--accent-gold);
+            color: white;
+            transform: scale(0.94);
+        }
+
+        .shake {
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* 3. Gift Box Screen */
+        .gift-box {
+            font-size: 110px;
+            cursor: pointer;
+            animation: bounce 1.8s infinite;
+            user-select: none;
+            filter: drop-shadow(0 12px 20px rgba(229, 169, 59, 0.3));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-16px); }
+        }
+
+        /* 4. Main Content */
+        #main-content {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 48px 20px 90px;
+        }
+
+        section {
+            margin-bottom: 64px;
+            text-align: center;
+        }
+
+        .sub-label {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent-dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-size: 46px;
+            line-height: 1.15;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .hero-title span {
+            color: var(--accent-dark);
+            font-style: italic;
+        }
+
+        /* Bouquet */
+        .bouquet-box {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 28px 20px;
+            margin-top: 20px;
+            box-shadow: 0 8px 24px rgba(229, 169, 59, 0.1);
+        }
+
+        .flowers-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .flower-btn {
+            font-size: 42px;
+            background: #FFF9DB;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 50%;
+            width: 72px;
+            height: 72px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .flower-btn:hover, .flower-btn.active {
+            transform: scale(1.15);
+            background: #FDE68A;
+            border-color: var(--accent-gold);
+        }
+
+        .flower-msg {
+            background: #FFFDF5;
+            border: 1px dashed var(--accent-gold);
+            border-radius: 16px;
+            padding: 16px;
+            font-style: italic;
+            font-size: 14px;
+            color: var(--text-main);
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Letter Card */
+        .letter-paper {
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: left;
+            box-shadow: 0 12px 30px rgba(181, 123, 24, 0.08);
+            position: relative;
+        }
+
+        .letter-paper p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .letter-sign {
+            text-align: right;
+            margin-top: 24px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+
+        /* Polaroid Memories */
+        .polaroid-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: center;
+            margin-top: 24px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 14px 14px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 320px;
+            border: 1px solid #F5E8B5;
+            transition: transform 0.3s;
+        }
+
+        .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+        .polaroid:nth-child(even) { transform: rotate(2deg); }
+        .polaroid:hover { transform: rotate(0deg) scale(1.02); }
+
+        .polaroid-img {
+            width: 100%;
+            height: 220px;
+            background: #FEF9C3;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            overflow: hidden;
+        }
+
+        .polaroid-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .polaroid-caption {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-style: italic;
+            margin-top: 12px;
+            color: var(--text-main);
+        }
+
+        /* Timeline */
+        .timeline {
+            text-align: left;
+            border-left: 2px solid var(--accent-gold);
+            padding-left: 20px;
+            margin: 24px 12px 0;
+        }
+
+        .timeline-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '💛';
+            position: absolute;
+            left: -31px;
+            top: 18px;
+            font-size: 14px;
+            background: var(--bg-baby-yellow);
+        }
+
+        /* Playlist */
+        .playlist-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 24px;
+            margin-top: 20px;
+            box-shadow: 0 10px 28px rgba(229, 169, 59, 0.12);
+        }
+
+        .track-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: #FFFDF5;
+            border: 1px solid var(--border-soft);
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .track-item.active, .track-item:hover {
+            background: #FEF08A;
+            border-color: var(--accent-gold);
+        }
+
+        .video-wrapper {
+            margin-top: 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            border: 2px solid var(--border-soft);
+        }
+
+        /* Jar of Notes */
+        .jar-btn {
+            background: var(--accent-gold);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 99px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+            box-shadow: 0 6px 16px rgba(229, 169, 59, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .jar-btn:active {
+            transform: scale(0.95);
+        }
+
+        .note-display {
+            margin-top: 20px;
+            background: white;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+            font-style: italic;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer Celebration Button */
+        .celebrate-btn {
+            background: var(--text-main);
+            color: #FFFDF0;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 99px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Screen 1: Loading -->
+    <div id="loading-screen" class="screen">
+        <div class="loader-flower">🌼</div>
+        <p style="color: var(--text-muted); font-size: 14px;">Preparing something special for Abet...</p>
+    </div>
+
+    <!-- Screen 2: Passcode -->
+    <div id="passcode-screen" class="screen hidden">
+        <div class="passcode-card" id="passcode-box">
+            <div style="font-size: 28px; margin-bottom: 8px;">💛</div>
+            <h2 style="font-size: 30px;">For You, Abet</h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Enter our secret code</p>
+            
+            <div class="dots" id="dots-container">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <div class="keypad">
+                <button class="key" onclick="pressKey('1')">1</button>
+                <button class="key" onclick="pressKey('2')">2</button>
+                <button class="key" onclick="pressKey('3')">3</button>
+                <button class="key" onclick="pressKey('4')">4</button>
+                <button class="key" onclick="pressKey('5')">5</button>
+                <button class="key" onclick="pressKey('6')">6</button>
+                <button class="key" onclick="pressKey('7')">7</button>
+                <button class="key" onclick="pressKey('8')">8</button>
+                <button class="key" onclick="pressKey('9')">9</button>
+                <button class="key" onclick="clearCode()" style="font-size: 15px;">Clear</button>
+                <button class="key" onclick="pressKey('0')">0</button>
+                <button class="key" onclick="deleteKey()">⌫</button>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 20px;">Hint: Our special date ✨</p>
+        </div>
+    </div>
+
+    <!-- Screen 3: Gift Box -->
+    <div id="gift-screen" class="screen hidden">
+        <p style="font-size: 15px; color: var(--text-muted); margin-bottom: 24px;">Tap the gift box to open it 🎁</p>
+        <div class="gift-box" onclick="openGift()">🎁</div>
+    </div>
+
+    <!-- Screen 4: Main Anniversary Page -->
+    <div id="main-content" class="hidden">
+        
+        <!-- Hero Section -->
+        <section>
+            <p class="sub-label">🌼 DECEMBER 01 — OUR SPECIAL DAY 🌼</p>
+            <h1 class="hero-title">Happy<br><span>Anniversary</span><br>Abet</h1>
+            <p style="font-size: 14px; color: var(--text-muted); margin-top: 8px;">365 days of love, laughter, and you.</p>
+        </section>
+
+        <!-- Digital Bouquet -->
+        <section>
+            <p class="sub-label">MY FIRST GIFT</p>
+            <h2 style="font-size: 32px;">A Digital Bouquet</h2>
+            <p style="font-size: 13px; color: var(--text-muted);">Tap each flower to read a little message</p>
+            <div class="bouquet-box">
+                <div class="flowers-grid">
+                    <button class="flower-btn" onclick="showFlowerMsg(0, this)">🌻</button>
+                    <button class="flower-btn" onclick="showFlowerMsg(1, this)">🌼</button>
+                    <button class="flower-btn" onclick="showFlowerMsg(2, this)">🌷</button>
+                    <button class="flower-btn" onclick="showFlowerMsg(3, this)">🌹</button>
+                </div>
+                <div class="flower-msg" id="flower-message">
+                    Touch any flower above to reveal its message 💛
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Letter -->
+        <section>
+            <p class="sub-label">FROM MY HEART</p>
+            <h2 style="font-size: 32px; margin-bottom: 20px;">A Letter For You</h2>
+            <div class="letter-paper">
+                <p style="font-size: 12px; color: var(--accent-dark); text-align: center; margin-bottom: 20px;">December 01</p>
+                <p><strong>Happy 1st anniversary, babyy!</strong></p>
+                <p>Gak kerasa udah satu tahun aja kita bareng. I know this is your very first anniversary, dan aku bersyukur banget bisa jadi orang pertama yang ngerayain momen ini sama kamu.</p>
+                <p>Even though this isn’t my first, being with you feels completely different and way more special. Thank you for being my safe place and my favorite person.</p>
+                <p>Here’s to many more years together! Love you!</p>
+                <div class="letter-sign">
+                    With all my love,<br>Starla 💛
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Memories -->
+        <section>
+            <p class="sub-label">A COLLECTION OF MEMORIES</p>
+            <h2 style="font-size: 32px;">Our Photo Memories</h2>
+            <p style="font-size: 13px; color: var(--text-muted);">Every picture holds a beautiful story</p>
+            <div class="polaroid-stack">
+                <div class="polaroid">
+                    <div class="polaroid-img">
+                        <!-- Ganti src di bawah dengan nama file fotomu kalau mau masukin foto asli, misal: src="foto1.jpg" -->
+                        <span>📸 Our Favorite Moment</span>
+                    </div>
+                    <p class="polaroid-caption">Where our story began</p>
+                </div>
+                <div class="polaroid">
+                    <div class="polaroid-img">
+                        <span>☀️ Sunny Days With You</span>
+                    </div>
+                    <p class="polaroid-caption">My safe place & favorite person</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Timeline -->
+        <section>
+            <p class="sub-label">OUR JOURNEY</p>
+            <h2 style="font-size: 32px;">Memories We've Written</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <p class="sub-label" style="font-size: 10px;">THE BEGINNING</p>
+                    <h3 style="font-size: 22px;">First Time We Met</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">The day everything started to feel brighter and warmer.</p>
+                </div>
+                <div class="timeline-item">
+                    <p class="sub-label" style="font-size: 10px;">COUNTLESS LAUGHS</p>
+                    <h3 style="font-size: 22px;">Becoming Each Other's Home</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Every small talk, late-night chat, and silly moment with you.</p>
+                </div>
+                <div class="timeline-item">
+                    <p class="sub-label" style="font-size: 10px;">DECEMBER 01</p>
+                    <h3 style="font-size: 22px;">Our First Anniversary</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">One year down, forever to go with you, Abet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Playlist -->
+        <section>
+            <p class="sub-label">🌼 OUR SONGS 🌼</p>
+            <h2 style="font-size: 32px;">Special Playlist</h2>
+            <p style="font-size: 13px; color: var(--text-muted);">Tap a song below to play</p>
+            
+            <div class="playlist-card">
+                <div class="track-item active" id="track-0" onclick="playTrack(0)">
+                    <div>
+                        <div style="font-weight: 600; font-size: 15px;">Thank God I Found You</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Mariah Carey</div>
+                    </div>
+                    <span>▶️</span>
+                </div>
+
+                <div class="track-item" id="track-1" onclick="playTrack(1)">
+                    <div>
+                        <div style="font-weight: 600; font-size: 15px;">Honeymoon Avenue</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Ariana Grande</div>
+                    </div>
+                    <span>▶️</span>
+                </div>
+
+                <div class="video-wrapper">
+                    <iframe id="yt-player" width="100%" height="100%" 
+                        src="https://www.youtube.com/embed/2_qXO7lGbyo" 
+                        title="Special Playlist" frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reasons Jar -->
+        <section>
+            <p class="sub-label">FROM MY HEART TO YOURS</p>
+            <h2 style="font-size: 32px;">Reasons I'm Grateful For You</h2>
+            <div style="font-size: 64px; margin: 16px 0;" id="jar-icon">🫙</div>
+            <button class="jar-btn" onclick="pickNote()">✨ Tap to Pick a Note</button>
+            <div class="note-display" id="jar-note">
+                "You make ordinary days feel extraordinary."
+            </div>
+        </section>
+
+        <!-- Closing -->
+        <section style="margin-bottom: 20px;">
+            <p class="sub-label">WITH ALL MY HEART</p>
+            <h2 style="font-size: 36px; line-height: 1.2;">Here’s to many more years together</h2>
+            <p style="font-size: 14px; color: var(--text-muted); margin-top: 12px;">Happy 1st Anniversary, Abet. — Love, Starla 💛</p>
+            <button class="celebrate-btn" onclick="burstFlowers()">Celebrate Us 🌼</button>
+        </section>
+
+    </div>
+
+    <script>
+        // Secret Code Logic
+        const SECRET_CODE = "120126";
+        let currentInput = "";
+
+        // Loading transition
+        setTimeout(() => {
+            document.getElementById('loading-screen').classList.add('hidden');
+            document.getElementById('passcode-screen').classList.remove('hidden');
+            createPetals();
+        }, 2000);
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('filled', idx < currentInput.length);
+            });
+        }
+
+        function pressKey(num) {
+            if (currentInput.length < 6) {
+                currentInput += num;
+                updateDots();
+                if (currentInput.length === 6) {
+                    setTimeout(checkCode, 200);
+                }
+            }
+        }
+
+        function deleteKey() {
+            currentInput = currentInput.slice(0, -1);
+            updateDots();
+        }
+
+        function clearCode() {
+            currentInput = "";
+            updateDots();
+        }
+
+        function checkCode() {
+            if (currentInput === SECRET_CODE) {
+                document.getElementById('passcode-screen').classList.add('hidden');
+                document.getElementById('gift-screen').classList.remove('hidden');
+            } else {
+                const box = document.getElementById('passcode-box');
+                box.classList.add('shake');
+                setTimeout(() => {
+                    box.classList.remove('shake');
+                    clearCode();
+                }, 400);
+            }
+        }
+
+        function openGift() {
+            document.getElementById('gift-screen').classList.add('hidden');
+            document.getElementById('main-content').classList.remove('hidden');
+            burstFlowers();
+        }
+
+        // Bouquet Messages
+        const flowerMessages = [
+            "Like a sunflower, you always bring warmth and light into my life. 🌻",
+            "You are my safe place, the calmest and sweetest part of my days. 🌼",
+            "Thank you for making our first year together so unforgettable. 🌷",
+            "I'm so lucky to be the first one celebrating this milestone with you. 🌹"
+        ];
+
+        function showFlowerMsg(index, btn) {
+            document.querySelectorAll('.flower-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('flower-message').textContent = flowerMessages[index];
+        }
+
+        // Playlist Switcher
+        const tracks = [
+            "https://www.youtube.com/embed/2_qXO7lGbyo?autoplay=1",
+            "https://www.youtube.com/embed/_tJM74eZy04?autoplay=1"
+        ];
+
+        function playTrack(index) {
+            document.querySelectorAll('.track-item').forEach((el, i) => {
+                el.classList.toggle('active', i === index);
+            });
+            document.getElementById('yt-player').src = tracks[index];
+        }
+
+        // Jar of Gratitude
+        const notes = [
+            "Thank you for always listening and being my safe space.",
+            "Being with you feels completely different and way more special.",
+            "Your presence alone makes everything feel lighter.",
+            "I love how effortless it feels whenever I'm with you.",
+            "Thank you for being my favorite person every single day."
+        ];
+
+        function pickNote() {
+            const jar = document.getElementById('jar-icon');
+            jar.classList.add('shake');
+            setTimeout(() => jar.classList.remove('shake'), 400);
+            const randomNote = notes[Math.floor(Math.random() * notes.length)];
+            document.getElementById('jar-note').textContent = `"${randomNote}"`;
+        }
+
+        // Falling Yellow Petals
+        function createPetals() {
+            const emojis = ['🌼', '💛', '✨', '🌻'];
+            for (let i = 0; i < 14; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (6 + Math.random() * 6) + 's';
+                petal.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(petal);
+            }
+        }
+
+        function burstFlowers() {
+            const emojis = ['🌼', '💛', '🌻', '✨'];
+            for (let i = 0; i < 20; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (3 + Math.random() * 3) + 's';
+                document.body.appendChild(petal);
+                setTimeout(() => petal.remove(), 6000);
+            }
+        }
+    </script>
+</body>
+</html>
