@@ -301,7 +301,7 @@
 
         .polaroid-img {
             width: 100%;
-            height: 220px;
+            height: 240px;
             background: #FEF9C3;
             border-radius: 8px;
             display: flex;
@@ -313,7 +313,8 @@
             overflow: hidden;
         }
 
-        .polaroid-img img {
+        .polaroid-img img,
+        .polaroid-img video {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -537,14 +538,13 @@
             <div class="polaroid-stack">
                 <div class="polaroid">
                     <div class="polaroid-img">
-                        <!-- Ganti src di bawah dengan nama file fotomu kalau mau masukin foto asli, misal: src="foto1.jpg" -->
-                        <span>📸 Our Favorite Moment</span>
+                        <img src="foto1.jpg.jpg" alt="Our Favorite Moment">
                     </div>
                     <p class="polaroid-caption">Where our story began</p>
                 </div>
                 <div class="polaroid">
                     <div class="polaroid-img">
-                        <span>☀️ Sunny Days With You</span>
+                        <video src="video1.mp4.mov" controls playsinline></video>
                     </div>
                     <p class="polaroid-caption">My safe place & favorite person</p>
                 </div>
