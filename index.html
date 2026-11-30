@@ -52,6 +52,35 @@
             100% { transform: translateY(110vh) rotate(360deg); }
         }
 
+        /* Floating Music Button */
+        .music-toggle {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            color: white;
+            border: 2px solid #FFFDF0;
+            font-size: 20px;
+            box-shadow: 0 6px 18px rgba(181, 123, 24, 0.35);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .music-toggle.spinning {
+            animation: spinSlow 4s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            100% { transform: rotate(360deg); }
+        }
+
         /* Screen Containers */
         .screen {
             min-height: 100vh;
@@ -301,7 +330,7 @@
 
         .polaroid-img {
             width: 100%;
-            height: 240px;
+            height: 250px;
             background: #FEF9C3;
             border-radius: 8px;
             display: flex;
@@ -440,6 +469,10 @@
 </head>
 <body>
 
+    <!-- Background Audio -->
+    <audio id="bg-music" src="lagu.mp3" loop preload="auto"></audio>
+    <button id="music-btn" class="music-toggle hidden" onclick="toggleMusic()">🎵</button>
+
     <!-- Screen 1: Loading -->
     <div id="loading-screen" class="screen">
         <div class="loader-flower">🌼</div>
@@ -544,7 +577,8 @@
                 </div>
                 <div class="polaroid">
                     <div class="polaroid-img">
-                        <video src="video1.mp4" controls playsinline></video>
+                        <!-- Ganti src di bawah sesuai nama file video .mp4 yang diupload ke GitHub -->
+                        <video class="memory-video" src="video1.mp4" controls playsinline></video>
                     </div>
                     <p class="polaroid-caption">My safe place & favorite person</p>
                 </div>
@@ -630,9 +664,11 @@
     </div>
 
     <script>
-        // Secret Code Logic
         const SECRET_CODE = "120126";
         let currentInput = "";
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        let isMusicWanted = false; // Menyimpan status apakah user ingin musik menyala
 
         // Loading transition
         setTimeout(() => {
@@ -685,8 +721,56 @@
         function openGift() {
             document.getElementById('gift-screen').classList.add('hidden');
             document.getElementById('main-content').classList.remove('hidden');
+            musicBtn.classList.remove('hidden');
+            
+            // Putar musik otomatis saat kado dibuka
+            bgMusic.play().then(() => {
+                isMusicWanted = true;
+                musicBtn.textContent = '🎵';
+                musicBtn.classList.add('spinning');
+            }).catch(() => {
+                isMusicWanted = false;
+                musicBtn.textContent = '🔇';
+            });
+
             burstFlowers();
         }
+
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                isMusicWanted = true;
+                musicBtn.textContent = '🎵';
+                musicBtn.classList.add('spinning');
+            } else {
+                bgMusic.pause();
+                isMusicWanted = false;
+                musicBtn.textContent = '🔇';
+                musicBtn.classList.remove('spinning');
+            }
+        }
+
+        // Kontrol otomatis: Pause backsound saat video memory diputar, lanjutkan saat video berhenti
+        document.querySelectorAll('.memory-video').forEach(video => {
+            video.addEventListener('play', () => {
+                if (!bgMusic.paused) {
+                    bgMusic.pause();
+                    musicBtn.classList.remove('spinning');
+                }
+            });
+
+            const resumeBacksound = () => {
+                if (isMusicWanted && bgMusic.paused) {
+                    bgMusic.play().then(() => {
+                        musicBtn.textContent = '🎵';
+                        musicBtn.classList.add('spinning');
+                    }).catch(() => {});
+                }
+            };
+
+            video.addEventListener('pause', resumeBacksound);
+            video.addEventListener('ended', resumeBacksound);
+        });
 
         // Bouquet Messages
         const flowerMessages = [
@@ -702,13 +786,19 @@
             document.getElementById('flower-message').textContent = flowerMessages[index];
         }
 
-        // Playlist Switcher
+        // Playlist Switcher (otomatis pause lagu latar saat muter YouTube)
         const tracks = [
             "https://www.youtube.com/embed/2_qXO7lGbyo?autoplay=1",
             "https://www.youtube.com/embed/_tJM74eZy04?autoplay=1"
         ];
 
         function playTrack(index) {
+            if (!bgMusic.paused) {
+                bgMusic.pause();
+                isMusicWanted = false;
+                musicBtn.textContent = '🔇';
+                musicBtn.classList.remove('spinning');
+            }
             document.querySelectorAll('.track-item').forEach((el, i) => {
                 el.classList.toggle('active', i === index);
             });
